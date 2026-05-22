@@ -1,0 +1,77 @@
+PaperMate
+=========
+
+Copyright (c) 2026 Honglei LIU (Renee LIU)
+Licensed under CC-BY-NC 4.0 (see LICENSE).
+
+---
+
+THIRD-PARTY DEPENDENCIES
+========================
+
+PaperMate is a wrapper / companion layer that orchestrates the following
+external skills. These are NOT bundled in this repository and must be
+installed separately by the end user (see README for installation).
+
+------------------------------------------------------------------------
+academic-paper (v2.5)
+deep-research (v2.5)
+academic-paper-reviewer (v1.5)
+academic-pipeline (v2.8)
+
+  Author:   Cheng-I Wu
+  Source:   https://github.com/Imbad0202/academic-research-skills
+  License:  CC-BY-NC 4.0
+  Note:     PaperMate calls these skills via Claude Code's Skill tool.
+            No source code from these skills is included or modified in
+            this repository. PaperMate users must install them separately
+            from the source repo above.
+------------------------------------------------------------------------
+
+OPTIONAL INTEGRATIONS
+---------------------
+
+User-provided relationship_skill (hook interface)
+  Status:   Optional. If the user configures `relationship_skill: <skill-name>`
+            in their `companion_profile.md`, PaperMate will call that skill for
+            tone baseline (crisis response, deep persona dialogue, post-academic
+            wrap-up). PaperMate does NOT ship any built-in character / persona
+            catalog — by design, to align with the relationship-not-character
+            principle. The hook is purely an interface; the user supplies the
+            companion skill.
+
+CLI-Anything (Zotero adapter + cli-anything-plugin) — git submodule
+  Repo:     https://github.com/HKUDS/CLI-Anything
+  License:  Apache License 2.0
+  Path:     vendor/cli-anything/  (submodule, not bundled in this repo)
+  Note:     Used for Zotero integration and CLI-anything plugin framework.
+            Apache 2.0 is fully compatible with this project's CC-BY-NC 4.0.
+            On install, users initialize the submodule and symlink:
+              vendor/cli-anything/cli-anything-plugin → plugins/cli-anything
+              vendor/cli-anything/zotero/agent-harness → skills/zotero
+            See README for install steps.
+
+LLM BACKENDS (called via API, not bundled)
+------------------------------------------
+
+  - Claude (Anthropic) — primary orchestrator, relationship / taste layer
+  - DeepSeek V4 Flash — English academic polish / response-to-reviewer
+  - GLM-5.1 (Zhipu)   — Chinese academic polish / summarization
+  - Kimi 2.6 (Moonshot) — 200K context fallback / full-paper coherence
+  - Gemma 4 26B MLX (local, via LM Studio) — citation normalization,
+                       short summaries, embedding-adjacent tasks
+  - Nomic Embed v1.5 (local) — semantic search / similarity
+
+Each backend is invoked under its own terms of service.
+
+---
+
+ATTRIBUTION REQUIREMENTS FOR FORKS
+==================================
+
+Any fork or derivative of this repository must:
+  1. Preserve this NOTICE file
+  2. Preserve LICENSE
+  3. Credit the original author (Honglei LIU / Renee LIU)
+  4. Preserve attribution to Cheng-I Wu and other upstream authors
+  5. Inherit CC-BY-NC 4.0 (or compatible) for derivative works

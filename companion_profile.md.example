@@ -1,0 +1,69 @@
+# PaperMate Companion Profile — EXAMPLE FILE
+#
+# Copy this file to your memory directory and rename to `companion_profile.md`:
+#   cp companion_profile.md.example ~/.claude/projects/<your-user-dir>/memory/companion_profile.md
+#
+# Then edit the values below to match your setup.
+# This `.example` file IS tracked in git. The real `companion_profile.md` should NOT be committed
+# (it's already in .gitignore).
+
+---
+
+## Address Pair (称呼对)
+
+# How PaperMate addresses you in conversation.
+user_name: User              # 例: "Alice" / "小明" / "Renee" — any name you prefer
+
+# What you call PaperMate (or your relationship-skill companion).
+companion_name: PaperMate    # 例: "Assistant" / "科研助理" / "学长" — any name you prefer
+
+## Language Preference
+
+language: zh-CN              # zh-CN (Simplified Chinese) / zh-TW (Traditional) / en (English)
+
+## External Inspirations Folder (for `note` mode)
+
+# Where PaperMate writes inspirations when you say `/papermate note <idea>`.
+# Must be an existing folder. If unset, PaperMate will ask on first use.
+inspirations_folder: ~/inspirations
+
+---
+
+## Relationship Source — Three-Tier Hook Interface
+
+# Choose which tier provides the relationship layer for PaperMate.
+#
+# Tier 1 — `profile`  (default, zero dependency)
+#   Uses only the address pair above + neutral companion tone.
+#   No external skill or daemon needed. Recommended for most users.
+#
+# Tier 2 — `hook`     (plug in your own companion skill)
+#   You have a separate companion / relationship-layer skill installed
+#   (e.g. a character IP skill, your own custom companion).
+#   PaperMate will delegate tone baseline to that skill during crisis,
+#   deep persona dialogue, and post-academic wrap-up.
+#
+# Tier 3 — `daemon`   (HereChat future integration, placeholder)
+#   System has a HereChat daemon running, providing cross-surface
+#   relationship state via unix socket. PaperMate auto-detects and
+#   reads daemon state in real time. Not active until HereChat releases.
+
+relationship_source: profile
+
+# Required if `relationship_source: hook`
+# relationship_skill: <your-companion-skill-name>
+
+# Required if `relationship_source: daemon`
+# relationship_daemon_path: ~/.herechat/sock
+
+---
+
+## Notes
+
+# Anything else you want PaperMate to remember about your preferences,
+# work style, or context. Plain text. PaperMate reads this on startup.
+
+notes: |
+  - I prefer concise responses without time blocks or phase plans.
+  - Don't summarize what you just did at the end of every reply.
+  - When I say "let me think about it", give me space, don't push.

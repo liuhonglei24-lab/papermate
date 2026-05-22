@@ -1,0 +1,37 @@
+# Local user config — keep .example tracked, never commit real values
+companion_profile.md
+companion_papers_index.md
+companion_paper_*.md
+companion_deadlines.md
+companion_research_*.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.local
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Env / Secrets
+.env
+.env.local
+.env.*.local
+
+# Frontend (if added later via jolly-pondering-crown plan)
+node_modules/
+dist/
+build/
+.next/
+.cache/
+
+# Logs / temp
+*.log
+*.tmp
+.papermate/
